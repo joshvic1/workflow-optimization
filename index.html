@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Reusable Pricing Card</title>
+    <style>
+      .pricing {
+        width: 300px;
+        margin: 20px auto;
+        background-color: #fff;
+        box-shadow: 0 0 10px #ccc;
+        padding: 20px;
+        text-align: left;
+        border-radius: 8px;
+      }
+
+      .title {
+        font-size: 22px;
+        font-weight: bold;
+      }
+
+      .price {
+        font-size: 18px;
+        color: green;
+        margin-bottom: 10px;
+      }
+
+      .features {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .features li {
+        padding: 4px 0;
+        border-bottom: 1px solid #eee;
+      }
+
+      .btn {
+        background: blue;
+        color: white;
+        padding: 10px 20px;
+        border: none;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: darkblue;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cards-container"></div>
+
+    <script>
+      // ✅ Reusable Card component function
+      function Card(title, price, features) {
+        const container = document.createElement("div");
+        container.className = "pricing";
+
+        const titleElem = document.createElement("h2");
+        titleElem.className = "title";
+        titleElem.textContent = title;
+
+        const priceElem = document.createElement("p");
+        priceElem.className = "price";
+        priceElem.textContent = price;
+
+        const featureList = document.createElement("ul");
+        featureList.className = "features";
+
+        features.forEach((feature) => {
+          const li = document.createElement("li");
+          li.textContent = feature;
+          featureList.appendChild(li);
+        });
+
+        const button = document.createElement("button");
+        button.className = "btn";
+        button.textContent = "Start Trial";
+
+        container.appendChild(titleElem);
+        container.appendChild(priceElem);
+        container.appendChild(featureList);
+        container.appendChild(button);
+
+        return container;
+      }
+
+      // ✅ Usage example
+      const cardsContainer = document.getElementById("cards-container");
+
+      const plans = [
+        {
+          title: "Basic Plan",
+          price: "$9.99 /month",
+          features: ["1 GB Storage", "Basic Support", "All Core Features"],
+        },
+        {
+          title: "Pro Plan",
+          price: "$19.99 /month",
+          features: ["10 GB Storage", "Priority Support", "All Core Features"],
+        },
+        {
+          title: "Enterprise Plan",
+          price: "$49.99 /month",
+          features: ["Unlimited Storage", "24/7 Support", "Advanced Features"],
+        },
+      ];
+
+      plans.forEach((plan) => {
+        const card = Card(plan.title, plan.price, plan.features);
+        cardsContainer.appendChild(card);
+      });
+    </script>
+  </body>
+</html>
